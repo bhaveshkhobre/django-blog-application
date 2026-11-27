@@ -1,0 +1,7 @@
+{% extends 'blog/base.html' %}
+{% block title %}Write a post | The Daily Note{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'post_list' %}">← Back to stories</a>
+<section class="form-page"><p class="eyebrow">YOUR VOICE MATTERS</p><h1>Share your <em>story.</em></h1><p class="hero-copy">Put your thoughts into words. You never know who they might inspire.</p>
+<div class="form-card"><form method="post">{% csrf_token %}{{ form.as_p }}<div class="form-actions"><a class="cancel-link" href="{% url 'post_list' %}">Cancel</a><button class="button" type="submit">Publish post <span>→</span></button></div></form></div></section>
+{% endblock %}

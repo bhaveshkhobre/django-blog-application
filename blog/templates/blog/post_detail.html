@@ -1,0 +1,9 @@
+{% extends 'blog/base.html' %}
+{% block title %}{{ post.title }} | The Daily Note{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'post_list' %}">← Back to all stories</a>
+<article class="article"><p class="eyebrow">A COMMUNITY STORY</p><h1>{{ post.title }}</h1><div class="article-meta">By <strong>{{ post.author }}</strong><span>·</span>{{ post.published_at|date:'F d, Y' }}</div><div class="article-body">{{ post.content|linebreaks }}</div></article>
+<section class="comments"><div class="section-heading"><div><p class="eyebrow">JOIN THE CONVERSATION</p><h2>Comments ({{ post.comments.count }})</h2></div></div>
+{% for comment in post.comments.all %}<div class="comment"><div class="comment-avatar">{{ comment.name|first|upper }}</div><div><div class="comment-head"><strong>{{ comment.name }}</strong><span>{{ comment.created_at|date:'M d, Y · H:i' }}</span></div><p>{{ comment.body|linebreaksbr }}</p></div></div>{% empty %}<p class="muted">No comments yet. Be the first to share your thoughts.</p>{% endfor %}
+<div class="form-card comment-form"><h3>Leave a comment</h3><form method="post">{% csrf_token %}{{ form.as_p }}<button class="button" type="submit">Post comment <span>→</span></button></form></div></section>
+{% endblock %}
