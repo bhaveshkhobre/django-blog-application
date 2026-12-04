@@ -1,92 +1,66 @@
-# The Daily Note — Django Blog Application
 
-A responsive blog application built with Django. Visitors can browse posts, open a post's detail page, publish a new post, and add comments.
+# Django Blog Application with Authentication
+
+## Project Overview
+The Daily Note is a Django-based blog application.
+It allows users to view blog posts, create posts,
+comment on posts, and manage their accounts.
 
 ## Features
-- List all blog posts, newest first.
-- View an individual post and its comments.
-- Create a post with a title, author name, and content.
-- Add comments to a post.
-- Django admin interface for managing posts and comments.
-- Responsive HTML templates and CSS for desktop and mobile screens.
-- SQLite database for local development.
+- User Registration
+- User Login and Logout
+- Password Validation
+- User Profile Page
+- Authentication and Authorization
+- Protected Profile Access
+- Blog Post Management
+- Comment Management
+- Responsive HTML and CSS Design
 
-## Project structure
+## Technologies Used
+- Python
+- Django
+- HTML5
+- CSS3
+- SQLite
+- Bootstrap (if used)
 
-```text
+## Project Structure
 django_blog_project/
-├── blog/
-│   ├── migrations/
-│   ├── static/blog/css/style.css
-│   ├── templates/blog/
-│   │   ├── base.html
-│   │   ├── post_list.html
-│   │   ├── post_detail.html
-│   │   └── post_form.html
-│   ├── admin.py
-│   ├── apps.py
-│   ├── forms.py
-│   ├── models.py
-│   ├── urls.py
-│   └── views.py
-├── config/
-│   ├── settings.py
-│   ├── urls.py
-│   ├── asgi.py
-│   └── wsgi.py
-├── manage.py
-├── requirements.txt
-└── README.md
-```
+    accounts/
+    blog/
+    config/
+    manage.py
+    requirements.txt
+    README.md
 
-## Requirements
-- Python 3.10 or newer
-- pip
+## Installation
 
-## Setup and run
+1. Clone the repository.
+2. Navigate to the project directory.
+3. Create a virtual environment.
+4. Install dependencies:
 
-1. Extract the ZIP and open a terminal in the project directory.
-2. Create a virtual environment:
-
-   **Windows**
-   ```bash
-   python -m venv .venv
-   .venv\Scripts\activate
-   ```
-
-   **macOS/Linux**
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate
-   ```
-
-3. Install dependencies:
-   ```bash
    pip install -r requirements.txt
-   ```
-4. Create the database tables:
-   ```bash
-   python manage.py makemigrations blog
+
+5. Apply migrations:
+
    python manage.py migrate
-   ```
-5. Start the development server:
-   ```bash
+
+6. Start the development server:
+
    python manage.py runserver
-   ```
-6. Open **http://127.0.0.1:8000/** in your browser.
 
-## Optional: Django admin
-Create an administrator account with `python manage.py createsuperuser`, then visit **http://127.0.0.1:8000/admin/**.
+7. Open http://127.0.0.1:8000/
 
-## Main URL patterns
-- `/` — list all posts
-- `/posts/new/` — create a post
-- `/posts/<id>/` — view a post and add comments
-- `/admin/` — Django administration
+## Authentication URLs
+- /accounts/register/
+- /accounts/login/
+- /accounts/logout/
+- /accounts/profile/
 
-## Models
-- **Post:** title, content, author, published date, and updated date.
-- **Comment:** related post, commenter name, comment body, and creation date.
+## Database
+SQLite is used as the database.
 
-## Notes
-This project is configured for local development. Before deploying it publicly, set a secure environment-based `SECRET_KEY`, set `DEBUG = False`, configure `ALLOWED_HOSTS`, and use a production-ready database and static-file setup. The included CSS imports Google Fonts; the layout remains readable if the font service is unavailable.
+## Developer
+Bhavesh Khobre

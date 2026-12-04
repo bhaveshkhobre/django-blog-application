@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | The Daily Note</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6f2;
+            margin: 0;
+            padding: 30px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 60px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px #00000012;
+        }
+        h1 { color: #386b50; }
+        .info {
+            padding: 12px;
+            background: #f3f6f2;
+            margin: 12px 0;
+            border-radius: 7px;
+        }
+        a, button {
+            display: inline-block;
+            padding: 12px 20px;
+            background: #386b50;
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        .logout { background: #c64b4b; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>My Profile</h1>
+        <p>Welcome, {{ request.user.username }}!</p>
+
+        <div class="info">
+            <strong>Username:</strong> {{ request.user.username }}
+        </div>
+
+        <div class="info">
+            <strong>Email:</strong> {{ request.user.email }}
+        </div>
+
+        <div class="info">
+            <strong>First Name:</strong> {{ request.user.first_name }}
+        </div>
+
+        <div class="info">
+            <strong>Last Name:</strong> {{ request.user.last_name }}
+        </div>
+
+        <a href="/">Back to Home</a>
+
+        <form method="POST" action="{% url 'logout' %}" style="margin-top:20px;">
+            {% csrf_token %}
+            <button class="logout" type="submit">Logout</button>
+        </form>
+    </div>
+</body>
+</html>
