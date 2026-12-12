@@ -1,0 +1,27 @@
+
+{% extends 'blog/base.html' %}
+
+{% block title %}Optimized Comments | The Daily Note{% endblock %}
+
+{% block content %}
+
+<section class="posts-section">
+    <p class="eyebrow">DATABASE OPTIMIZATION</p>
+    <h2>Recent Comments</h2>
+
+    {% for comment in comments %}
+        <article class="post-card">
+            <h3>{{ comment.name }}</h3>
+            <p>{{ comment.body }}</p>
+            <p>
+                Comment on:
+                <strong>{{ comment.post.title }}</strong>
+            </p>
+            <small>{{ comment.created_at|date:'M d, Y' }}</small>
+        </article>
+    {% empty %}
+        <p>No comments available.</p>
+    {% endfor %}
+</section>
+
+{% endblock %}

@@ -1,8 +1,27 @@
 {% extends 'blog/base.html' %}
+{% load cache %}
 {% block title %}Home | The Daily Note{% endblock %}
 {% block content %}
 <section class="hero"><p class="eyebrow">IDEAS · STORIES · PERSPECTIVES</p><h1>A little space for<br><em>big ideas.</em></h1><p class="hero-copy">Thoughts, lessons, and stories from our community.</p><a class="button" href="{% url 'post_create' %}">Share your story <span>→</span></a></section>
-<section class="posts-section"><div class="section-heading"><div><p class="eyebrow">THE LATEST</p><h2>Recent stories</h2></div><span class="post-count">{{ posts|length }} {% if posts|length == 1 %}POST{% else %}POSTS{% endif %}</span></div>
-{% if posts %}<div class="post-grid">{% for post in posts %}<article class="post-card"><div class="post-meta"><span class="dot"></span>{{ post.published_at|date:'M d, Y' }} <span class="meta-divider">·</span> By {{ post.author }}</div><h3><a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></h3><p>{{ post.content|truncatewords:28 }}</p><a class="read-link" href="{% url 'post_detail' post.pk %}">Read story <span>→</span></a></article>{% endfor %}</div>{% else %}<div class="empty-state"><div class="empty-icon">✎</div><h3>Your first story starts here.</h3><p>There are no posts yet. Create the first one and get the conversation started.</p><a class="button" href="{% url 'post_create' %}">Create first post <span>→</span></a></div>{% endif %}
+<section class="posts-section">{% cache 300 homepage_posts posts.number %}<div class="section-heading"><div><p class="eyebrow">THE LATEST</p><h2>Recent stories</h2></div><span class="post-count">{{ posts|length }} {% if posts|length == 1 %}POST{% else %}POSTS{% endif %}</span></div>
+{% if posts %}<div class="post-grid">{% for post in posts %}<article class="post-card"><div class="post-meta"><span class="dot"></span>{{ post.published_at|date:'M d, Y' }} <span class="meta-divider">·</span> By {{ post.author }}</div><h3><a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></h3><p>{{ post.content|truncatewords:28 }}</p><a class="read-link" href="{% url 'post_detail' post.pk %}">Read story <span>→</span></a></article>{% endfor %}</div>
+{% if posts.has_other_pages %}
+<div class="pagination">
+    {% if posts.has_previous %}
+        <a href="?page={{ posts.previous_page_number }}">← Previous</a>
+    {% endif %}
+
+    <span>
+        Page {{ posts.number }} of {{ posts.paginator.num_pages }}
+    </span>
+
+    {% if posts.has_next %}
+        <a href="?page={{ posts.next_page_number }}">Next →</a>
+    {% endif %}
+</div>
+{% endif %}
+{% else %}<div class="empty-state"><div class="empty-icon">✎</div><h3>Your first story starts here.</h3><p>There are no posts yet. Create the first one and get the conversation started.</p><a class="button" href="{% url 'post_create' %}">Create first post <span>→</span></a></div>{% endif %}
+{% endcache %}
 </section>
+
 {% endblock %}
